@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  correo    String   @unique
+  password  String
+  rol       String   @default("ESTUDIANTE")
+  createdAt DateTime @default(now())
+}
+
+model Curso {
+  id          Int     @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  codigo      String  @unique
+}
