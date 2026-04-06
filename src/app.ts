@@ -11,7 +11,7 @@ app.use(express.json());
 
 const JWT_SECRET = 'mi_llave_secreta_super_segura_2026';
 
-// Configuración de Base de Datos (Alineada con tu Docker puerto 3307)
+// Configuración de Base de Datos (Alineada con nuestro Docker puerto 3307)
 const dbConfig = {
   host: '127.0.0.1', 
   port: 3307,
@@ -20,7 +20,7 @@ const dbConfig = {
   database: 'plataforma_db'
 };
 
-// --- 1. RUTA DE INICIALIZACIÓN (Ejecútala una vez en el navegador para crear las tablas) ---
+// --- 1. RUTA DE INICIALIZACIÓN (Ejecútamos una vez en el navegador para crear las tablas del equipo 12 ) ---
 app.get('/setup-db', async (req: Request, res: Response) => {
   try {
     const connection = await mysql.createConnection(dbConfig);
@@ -66,7 +66,7 @@ app.get('/health', (req: Request, res: Response) => {
   });
 });
 
-// --- 3. GESTOR DE USUARIOS: REGISTRO ---
+// --- 3. GESTOR DE USUARIOS DE NUESTRA APP: REGISTRO ---
 app.post('/auth/register', async (req: Request, res: Response) => {
   const { email, password, name, rol } = req.body;
   try {
